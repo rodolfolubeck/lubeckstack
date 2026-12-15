@@ -1,0 +1,15 @@
+# worktrees and per-session evidence are local
+.worktrees/
+evidence/
+# secrets
+.env
+.env.*
+!.env.example
+*.tfvars
+!*.tfvars.example
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.claude/settings.local.json

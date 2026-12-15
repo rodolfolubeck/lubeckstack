@@ -13,6 +13,7 @@ No git access on the target machine? [REBUILD.md](REBUILD.md) is a single file t
 | `skills/` | `~/.claude/skills/` (Claude Code) and `~/.agents/skills/` (Devin) | 28 skills: the 27 [mattpocock skills](https://github.com/mattpocock/skills) plus [pstack](https://github.com/backnotprop/pstack) `no-comments`. Same `SKILL.md` format for both tools. |
 | `claude/` | `~/.claude/` | `CLAUDE.md`, `agents/` (7 subagents), `settings.json`. |
 | `devin/` | `~/.config/devin/` (Windows: `%APPDATA%\devin\`) | `AGENTS.md`, `config.json`, and `presets/` with the same 7 subagents in Devin format, once per model preset (`devin`, `anthropic`, `free`). You install **one** preset. |
+| `workspace/` | copied into a **product workspace**, not into your home folder | The multi-repository workspace kit: the `workspace-init` and `bootstrap` skills with their templates, and the instructions. See [Product workspace](#product-workspace-several-repositories-one-product). |
 | `third-party/` | not installed | Licenses and notices for vendored skills (MIT). |
 
 ## Prerequisites
@@ -42,7 +43,7 @@ Once applied, nothing else needs to be run. The files are read when a session st
 1. **Start a new session.** Close any open Claude Code or Devin session and open a fresh one in your project folder. Sessions that were already open keep the old configuration. In Claude Code, run `/advisor opus` once (Claude Code only).
 2. **Check it loaded.** Claude Code: `/agents` lists the 7 subagents and `/skills` the 28 skills. Devin: `devin doctor`, `devin rules list` and `devin skills list`.
 3. **Just describe the work.** The rules in `CLAUDE.md` / `AGENTS.md` are always active: the agent follows the loop ANALYZE, PLAN, DECOMPOSE, TEST, IMPLEMENT, VALIDATE, REVIEW, DELIVER, applies TDD to behaviour changes, and delegates to the subagents by task size. For example: `Add rate limiting to the login endpoint`. It will plan, write the tests first, implement, and run the reviewers in proportion to the risk.
-4. **Call a skill by name when you want one.** Skills are also picked automatically when your request matches their description, but that is the model's choice, so name the skill when it matters. In Claude Code type `/` and the skill name; in Devin ask for it by name (for example `use the grilling skill`).
+4. **Call a skill by name when you want one.** Skills are also picked automatically when your request matches their description, but that is the model's choice, so name the skill when it matters. Type `/` and the skill name (`devin skills list` shows them as `/code-review`, `/tdd`…), or ask for it in words (for example `use the grilling skill`).
 
 | You want to | Ask for |
 |---|---|
@@ -59,6 +60,12 @@ Once applied, nothing else needs to be run. The files are read when a session st
 The other skills (`wayfinder`, `triage`, `implement`, `teach`, `retro` and more) are in `skills/`; each `SKILL.md` starts with when to use it.
 
 To force a specific subagent, name it: `use the architect to plan this`. Which model each one runs on is in [Model presets](#model-presets-devin) and can be changed.
+
+## Product workspace (several repositories, one product)
+
+The global setup above applies everywhere. For a **product** made of several repositories (API, UI, infra…), the kit can also create a **workspace**: one configuration-only repository next to them that maps the product (roles, stacks, checks, ports, contracts between repositories), holds the pending decisions, and carries its **own copy** of the skills, subagents and working rules. It is self-contained: it needs neither the global setup nor any plugin, and it works for Claude Code and Devin from the same folder.
+
+Open Claude Code or Devin where the repositories live and paste the prompt in [workspace/README.md](workspace/README.md); the agent copies the files, then `/workspace-init` reads the repositories and writes the map. After that, `/bootstrap` starts each session. There is no Python tool: the agent does the detection itself.
 
 ## Model presets (Devin)
 

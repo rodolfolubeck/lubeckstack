@@ -2,7 +2,7 @@
 
 This file carries **every other file of the repository, byte for byte**, plus a SHA-256 checksum of each. Use it when you cannot `git clone` (locked-down machine, no network, only a file transfer) and want the exact same tree on another machine.
 
-- Files carried: **121** (316,510 bytes in total).
+- Files carried: **134** (354,403 bytes in total).
 - Not carried: `REBUILD.md` itself (you already have it) and `.git/` (history is not part of the tree).
 - All carried files are UTF-8 text with LF line endings, no BOM, no tabs, no trailing spaces, and each ends with exactly one final newline. There are no binaries and no executable bits.
 
@@ -119,7 +119,7 @@ SHA-256 of the exact bytes of each file, and its size in bytes.
 |---|---|---|
 | b7893542f4ea1ff26dda380d800b13f9a79eae79a655c93689aaf72662cbdea0 | 53 | .gitattributes |
 | 96b4fce870685e21db3743599c3bddfa818acd5949846a90f80cbaa4b0962a97 | 102 | .gitignore |
-| b542311b9d1fc272fe8082070e382dbae9f4a9fb5c32849d9092758d20241a34 | 8967 | README.md |
+| 00a16b721fe993fd4387604678cc57e070289322feaf052ba3d48aa19fbda47e | 10199 | README.md |
 | c790bb764afe860420a22f0c1ff93d1c2ea754b60b1a83f431f4e0d26e9c9594 | 5927 | claude/CLAUDE.md |
 | badd7248e5dcd3fb9b34c5a92f52945fdd599146d0c4de94aff5cb3c76ddb8d0 | 2336 | claude/agents/architect.md |
 | b8b104f1be7ca90b926ead113f022de9fd68842cc0d81606fd157763effa4c7c | 2401 | claude/agents/code-reviewer.md |
@@ -238,6 +238,19 @@ SHA-256 of the exact bytes of each file, and its size in bytes.
 | 405dac7dbcef4e319f421b8361abc6e53172aee8014c8dc2f5111bf94e70a5e4 | 359 | third-party/mattpocock-skills/NOTICE.md |
 | bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e | 1067 | third-party/pstack/LICENSE |
 | 07a602150735cef321ace862c5516ab8074a397a834bf3f1beea2952ee58b370 | 622 | third-party/pstack/NOTICE.md |
+| 1846f01b05ed160519fb91733f757e82076cd52b7661bbce0130d0e7ef48dd5a | 5115 | workspace/README.md |
+| 06975e89af4a42b2597f37dec086466773d1d5d0574848213b75b4a6e39684cd | 791 | workspace/skills/bootstrap/SKILL.md |
+| a0ab8743da3c8a7e9a8977dee3fa5cac9d9e35cfafb278d6db5963d2be310a7e | 4137 | workspace/skills/workspace-init/DETECT.md |
+| d0cfa6561d2ee7257208486662fa0e5e7b407da958a312c1cbba39877b77eef6 | 10541 | workspace/skills/workspace-init/SKILL.md |
+| 13853182b5fd3d28ef75bad8cf30833e79aa12487de05090bc565abdaa63fd4b | 4938 | workspace/skills/workspace-init/templates/AGENTS.md.tpl |
+| f1725211de0b1be50726fbcbbd332fa6bc36b5e7a26fe4e1d6b83b0c62a30f21 | 714 | workspace/skills/workspace-init/templates/CLAUDE.md.tpl |
+| cf4e3c31f0148930cdd6dacc80106c999903b4528ead60376cf8b626927cb995 | 723 | workspace/skills/workspace-init/templates/GLOSSARY-MAP.md.tpl |
+| e85040e251c38a6438598c219a8bd76e6801ab2329bd73cd7bd55abf414774dd | 242 | workspace/skills/workspace-init/templates/OPS-QUEUE.md.tpl |
+| af4fbcae60930b0148bb58fccfd632b8b88790a7d95e680502f3396acbdc2d9d | 1291 | workspace/skills/workspace-init/templates/README.md.tpl |
+| b29287f7d58060b226ea6fe60b99677be6d5a42913be9435000e90ab125626e1 | 211 | workspace/skills/workspace-init/templates/gitignore.tpl |
+| cef0005d31544f7891bcb23bbeca2cbaaaa8b5eaf04594cb393ccd1661c8cbc6 | 654 | workspace/skills/workspace-init/templates/settings.json.tpl |
+| 344f3933308c45762e0aa65cf684b9a50f94498a2de5b18b747bc7f41a6612de | 5739 | workspace/skills/workspace-init/templates/working-agreement.md.tpl |
+| 6075af9bf53efb304420b0329d66526146868d77bfc2c28a66060fa521fa84e6 | 1565 | workspace/skills/workspace-init/templates/workspace.json.tpl |
 
 ## Files
 
@@ -276,6 +289,7 @@ No git access on the target machine? [REBUILD.md](REBUILD.md) is a single file t
 | `skills/` | `~/.claude/skills/` (Claude Code) and `~/.agents/skills/` (Devin) | 28 skills: the 27 [mattpocock skills](https://github.com/mattpocock/skills) plus [pstack](https://github.com/backnotprop/pstack) `no-comments`. Same `SKILL.md` format for both tools. |
 | `claude/` | `~/.claude/` | `CLAUDE.md`, `agents/` (7 subagents), `settings.json`. |
 | `devin/` | `~/.config/devin/` (Windows: `%APPDATA%\devin\`) | `AGENTS.md`, `config.json`, and `presets/` with the same 7 subagents in Devin format, once per model preset (`devin`, `anthropic`, `free`). You install **one** preset. |
+| `workspace/` | copied into a **product workspace**, not into your home folder | The multi-repository workspace kit: the `workspace-init` and `bootstrap` skills with their templates, and the instructions. See [Product workspace](#product-workspace-several-repositories-one-product). |
 | `third-party/` | not installed | Licenses and notices for vendored skills (MIT). |
 
 ## Prerequisites
@@ -305,7 +319,7 @@ Once applied, nothing else needs to be run. The files are read when a session st
 1. **Start a new session.** Close any open Claude Code or Devin session and open a fresh one in your project folder. Sessions that were already open keep the old configuration. In Claude Code, run `/advisor opus` once (Claude Code only).
 2. **Check it loaded.** Claude Code: `/agents` lists the 7 subagents and `/skills` the 28 skills. Devin: `devin doctor`, `devin rules list` and `devin skills list`.
 3. **Just describe the work.** The rules in `CLAUDE.md` / `AGENTS.md` are always active: the agent follows the loop ANALYZE, PLAN, DECOMPOSE, TEST, IMPLEMENT, VALIDATE, REVIEW, DELIVER, applies TDD to behaviour changes, and delegates to the subagents by task size. For example: `Add rate limiting to the login endpoint`. It will plan, write the tests first, implement, and run the reviewers in proportion to the risk.
-4. **Call a skill by name when you want one.** Skills are also picked automatically when your request matches their description, but that is the model's choice, so name the skill when it matters. In Claude Code type `/` and the skill name; in Devin ask for it by name (for example `use the grilling skill`).
+4. **Call a skill by name when you want one.** Skills are also picked automatically when your request matches their description, but that is the model's choice, so name the skill when it matters. Type `/` and the skill name (`devin skills list` shows them as `/code-review`, `/tdd`…), or ask for it in words (for example `use the grilling skill`).
 
 | You want to | Ask for |
 |---|---|
@@ -322,6 +336,12 @@ Once applied, nothing else needs to be run. The files are read when a session st
 The other skills (`wayfinder`, `triage`, `implement`, `teach`, `retro` and more) are in `skills/`; each `SKILL.md` starts with when to use it.
 
 To force a specific subagent, name it: `use the architect to plan this`. Which model each one runs on is in [Model presets](#model-presets-devin) and can be changed.
+
+## Product workspace (several repositories, one product)
+
+The global setup above applies everywhere. For a **product** made of several repositories (API, UI, infra…), the kit can also create a **workspace**: one configuration-only repository next to them that maps the product (roles, stacks, checks, ports, contracts between repositories), holds the pending decisions, and carries its **own copy** of the skills, subagents and working rules. It is self-contained: it needs neither the global setup nor any plugin, and it works for Claude Code and Devin from the same folder.
+
+Open Claude Code or Devin where the repositories live and paste the prompt in [workspace/README.md](workspace/README.md); the agent copies the files, then `/workspace-init` reads the repositories and writes the map. After that, `/bootstrap` starts each session. There is no Python tool: the agent does the detection itself.
 
 ## Model presets (Devin)
 
@@ -5894,4 +5914,648 @@ Vendored unmodified from https://github.com/backnotprop/pstack (MIT, copyright L
 - `claude/agents/comment-sicko.md`
 
 `/no-comments` is a manual cleanup command (the skill sets `disable-model-invocation`): it spawns the comment-sicko subagent to delete low-value comments from the current diff. It optionally calls other pstack skills (`poteto-mode`, `architect`, `why`, `principle-*`) that are not vendored here; it still works without them.
+```
+
+## FILE: workspace/README.md
+````text
+# workspace: configure a product with lubeckstack
+
+A **workspace** is one configuration-only repository per **product**. It sits next to the product's
+repositories (API, UI, infra…) so that one session sees all of them, and it carries everything the
+agent needs: the map of the product, the working rules, the skills and the subagents. Nothing is
+installed or downloaded, and nothing is shared with the global setup, so it works on a machine
+that has no global configuration at all.
+
+```
+projects/
+├── meuproduto-workspace/   ← created from this folder
+├── meuproduto-api/
+├── meuproduto-ui/
+└── meuproduto-infra/
+```
+
+Claude Code and/or Devin must already be installed. The workspace works with both.
+
+## Ask an agent to create it
+
+Open Claude Code or Devin in the folder that will hold the workspace and its repositories, and paste
+(replace the list with your product's repositories: local paths, git URLs or `owner/name`):
+
+```text
+Create a product workspace with lubeckstack. Repositories: <repo 1>, <repo 2>, <repo 3>. Product name: <name>.
+1. Clone https://github.com/rodolfolubeck/lubeckstack into a temporary folder (or use REBUILD.md if I give you the file) and read workspace/README.md.
+2. Create the folder <name>-workspace next to the repositories and run `git init` in it.
+3. Ask me which tool(s) I use (Claude Code, Devin, or both). For Devin, ask which preset to use (devin, anthropic or free) and check `devin models`.
+4. Copy the files exactly as the "What goes where" table says, only for the tool(s) I use.
+5. Open the new folder and follow its skills/workspace-init/SKILL.md (under .claude/skills/ or .agents/skills/) to read the repositories and write the map, manifest, contracts and pending items.
+6. Do not install anything, do not touch credentials, and do not edit, commit or push inside the product repositories.
+7. Tell me what you created and anything you could not determine.
+```
+
+## What goes where
+
+Copy the files of this repository into the workspace folder as follows. Everything is plain text.
+
+| From (this repository) | To (the workspace) | For |
+|---|---|---|
+| `skills/*` (28 skills) | `.claude/skills/` | Claude Code |
+| `skills/*` (28 skills) | `.agents/skills/` | Devin |
+| `workspace/skills/*` (`workspace-init`, `bootstrap`) | `.claude/skills/` and `.agents/skills/` | the same tools as above |
+| `claude/agents/*.md` (7 subagents) | `.claude/agents/` | Claude Code |
+| `devin/presets/<preset>/agents/*.md` (7 subagents) | `.devin/agents/` | Devin (one preset) |
+
+The map (`AGENTS.md`), manifest (`workspace.json`), `CLAUDE.md`, `GLOSSARY-MAP.md`,
+`OPS-QUEUE.md`, `README.md`, `.gitignore`, `.claude/settings.json` and
+`docs/working-agreement.md` are **not** copied: the `workspace-init` skill writes them from its
+`templates/` folder, filled in with what it learns about your repositories.
+
+## Day to day
+
+| When | Run |
+|---|---|
+| Start of a session | `/bootstrap`: fetch and state of every repository |
+| New idea or change | `/grill-with-docs`, then `/to-spec`, `/to-tickets`, `/implement`, `/pr`, `/retro` (`/ask-matt` when unsure) |
+| A repository was added or changed | `/workspace-init` again: it rewrites only the generated blocks |
+| New machine | clone the workspace, open it, run `/workspace-init`: it clones the repositories that are missing |
+
+## Notes
+
+- **Both tools, one folder.** Claude Code reads `.claude/`; Devin reads `.agents/skills/`, `.devin/agents/` and `AGENTS.md`. The skills are therefore stored twice. Devin can also be told to read `.claude/` (its `read_config_from.claude` setting, on by default); on a machine where that is on, its skill list will show the skills twice, which is harmless. This repository's own `devin/config.json` turns that import off.
+- **Global and workspace together.** On a machine that also has the global setup from the main README, Devin lists the skills and subagents twice (once from your home folder, once from the workspace); the copies are the same files if you chose the same preset. Which one wins if you edit only one of them was not verified, so change both or use only one layer.
+- **Devin trusts a folder once.** The first session in the workspace asks you to trust it; project configuration is not loaded before that.
+- **The workspace settings** (`.claude/settings.json`) set the model defaults (Sonnet, Haiku subagents), deny reading secrets and force-pushing, and ask before `terraform apply`, `terraform destroy` and `git push`. They never set the permission mode.
+- **Languages.** The generated map and rules are in Portuguese (pt-BR); code, commit messages and PR titles stay in English.
+- **Devin cloud** does not read your home folder, but it does read a repository's `.agents/skills/` and `AGENTS.md`. Push the workspace to a repository and the cloud agent gets the same skills there.
+- **No ws.py.** This replaces the stand-alone `generic-workspace` kit without its Python tool: what `ws status`, `ws worktree` and `ws verify` did is written out as `git` steps in the generated `AGENTS.md`, and `/workspace-init` does the detection by reading the repositories.
+````
+
+## FILE: workspace/skills/bootstrap/SKILL.md
+```text
+---
+name: bootstrap
+description: Sync the workspace and every repository of the product at the start of a session, and report each one's state. Use at the start of a session in a multi-repository workspace.
+disable-model-invocation: true
+---
+
+# Bootstrap
+
+Read `workspace.json`. For the workspace folder and for each repository in it:
+
+1. If the repository path does not exist, report it as MISSING (it can be cloned from its `remote`).
+2. Otherwise run `git -C <path> fetch --prune`, then `git -C <path> status -sb`.
+
+Report one line per repository: alias, current branch, whether it has local changes, and how far
+ahead or behind its upstream it is. Quote any line that is MISSING, dirty or behind, and ask
+whether the session should proceed. Do not edit files, pull, or start other work.
+```
+
+## FILE: workspace/skills/workspace-init/DETECT.md
+```text
+# What to find out about each repository
+
+Read in a bounded way: list and grep before opening, never the whole tree. Never open a real
+`.env`, `*.tfvars`, `*.pem` or `*.key`; only the `*.example` / `*.sample` / `*.template` ones, and
+record only the key **names**.
+
+| What | Where to look |
+|---|---|
+| Remote and base branch | `git -C <repo> remote get-url origin`; the base branch is `git -C <repo> symbolic-ref --short refs/remotes/origin/HEAD`, else the repository's current branch, else `main` / `master` |
+| Projects and tool | `package.json` (the lockfile decides npm / pnpm / yarn / bun), `pom.xml` (`mvnw`?), `build.gradle(.kts)` (`gradlew`?), `go.mod`, `pyproject.toml` / `requirements.txt`, `Cargo.toml`, `*.csproj`, `pubspec.yaml`, `*.tf`: at the root and up to 3 levels down (skip `node_modules`, `target`, `build`, `dist`, `.venv`, `vendor`) |
+| Monorepo | `workspaces`, `pnpm-workspace.yaml`, `turbo.json`, `<modules>` in a POM, `include(...)` in Gradle: subprojects are *members* of the root project |
+| Frameworks | declared dependencies: Spring Boot, Kafka, Flyway, NestJS, Express, Fastify, Next.js, React, Angular, Vue, Expo, FastAPI, Django, Flask, Gin, Echo, Terraform providers… |
+| Role | **frontend** (React / Angular / Vue / Next / Expo…), **backend** (Spring / Nest / Express / Go / FastAPI…, or Java / Go / Rust with a `main`), **fullstack** (both), **infra** (only Terraform / Helm / K8s / CDK), **library** (package without an app), **docs** (mostly Markdown), **assets** (mostly images). The name breaks ties: `-ui` / `-web` / `-app` → frontend, `-api` / `-service` / `-backend` → backend, `-infra` / `-iac` → infra, `-docs` / `-plano` → docs, `-logo` / `-brand` → assets |
+| Checks | when a repository has no full command (for example no `build` script), "full" is the same as "fast". `typecheck` / `lint` / `test` scripts (fast) and `build` / `test:e2e` (full); `mvn -B -q test` / `mvn -B verify` (or `./mvnw`); `./gradlew test` / `./gradlew build`; `go vet ./...` + `go test ./...` / `go build ./...`; `ruff check .`, `mypy .`, `pytest -q` (prefix `uv run` / `poetry run` when there is a lockfile); `cargo check` + `cargo test`; `terraform fmt -check -recursive` + `terraform init -backend=false -input=false` + `terraform validate` |
+| Install and run | `npm ci` / `pnpm install --frozen-lockfile` (with no lockfile: `npm install` / `pnpm install`); `mvn ... dependency:go-offline`; `dev` / `start` script; `spring-boot:run` / `bootRun`; `go run .` |
+| Ports | `server.port` in `src/main/resources/application*`, `--port` / `PORT=` in scripts, `EXPOSE` in Dockerfiles, `ports:` in compose; else the framework default (Spring 8080, Next 3000, Vite 5173, Angular 4200, Expo 8081, FastAPI / Django 8000) marked "(padrão)" |
+| Variables | **names only** of the keys in `.env.example` / `.env.sample` / `.env.template` |
+| Docker, CI, deploy | Dockerfiles, compose services and their `build:` / `context:`, `.github/workflows/*`, `.gitlab-ci.yml`, `azure-pipelines.yml`, `Jenkinsfile`, `Chart.yaml`, K8s manifests, `cdk.json`, `serverless.yml` |
+| API contracts | `openapi*` / `swagger*` / `asyncapi*`, `*.proto`, HTTP clients in the frontend, topics / queues |
+| Agent docs | `AGENTS.md`, `CLAUDE.md`, `.agents/`, `.cursorrules`, `.github/copilot-instructions.md` |
+| Purpose | one sentence: what it is for and who uses it (from the README and the code; do not invent it) |
+
+## Relations between repositories
+
+Record `A → B` when: A depends on a package or module published by B; A's compose builds `../B`;
+A names B in its README / CI / compose / Terraform; the frontend has an `*_API_URL` variable and
+there is a single backend; the infra provisions services of B. Mark everything that is not
+declared in a manifest, compose file, CI file or README as **(inferido — confirme)** (`"inferred": true` in `workspace.json`). A link guessed only from a variable name or from how the code uses a URL counts as inferred.
+
+## Port conflicts
+
+Two repositories that use the same port (default ports count, marked as such) are a conflict:
+report it in `OPS-QUEUE.md`, do not decide who changes.
+```
+
+## FILE: workspace/skills/workspace-init/SKILL.md
+```text
+---
+name: workspace-init
+description: Create or refresh a multi-repository product workspace. Reads every repository of the product, writes the map (AGENTS.md), manifest, contracts and pending items, and configures the Matt Pocock skills for it. Use when the user passes the repositories of a product, adds one, or says the repositories changed.
+disable-model-invocation: true
+---
+
+# Workspace init
+
+A **workspace** is a configuration-only repository that sits next to the repositories of one
+product and explains them to humans and agents. This skill builds it, or refreshes it. Extra
+instructions from the user, if any, come with the invocation.
+
+Everything is done by you, with `git` and file tools. Nothing is installed, downloaded or run
+from this kit.
+
+## Rules
+
+- Do not install anything and do not run scripts from this kit.
+- Never open `.env`, `*.tfvars`, `*.pem` or `*.key` (only the `*.example` ones, names of keys only).
+- Never edit, commit or push inside the product repositories.
+- Read in a bounded way: list and grep before opening; never the whole tree.
+- Text between `<!-- ws:begin NAME -->` and `<!-- ws:end NAME -->` is generated: rewrite it on
+  every run. Everything outside the markers is the user's and is never overwritten.
+- Generated documents are written in pt-BR; code, commands and identifiers stay as they are.
+
+## 1. Get the repositories
+
+- **Refresh** (`workspace.json` exists): use its `repos`. Add the ones the user names.
+- **First run**: ask the user for the list if they did not give it. Each item is a local path,
+  a git URL (any host) or `owner/name` (GitHub, `https://github.com/owner/name.git`).
+- For each item: if the path exists, use it; otherwise `git clone <url> ../<name>` next to this
+  workspace. On a new machine, clone whatever `workspace.json` lists and the disk lacks.
+- **Alias**: a short name for each repository, used in commands and links. Take the repository
+  name without the product prefix (`shop-api` → `api`); if that is ambiguous or empty, use the
+  full name. Keep an existing alias on refresh.
+
+## 2. Understand each repository
+
+Follow [DETECT.md](DETECT.md): remote and base branch, projects and tool, frameworks, role,
+checks (fast and full), install and run commands, ports, variable names, Docker / CI / deploy,
+API contracts, agent docs, purpose. Then record the relations between repositories and the port
+conflicts, as that file says.
+
+## 3. Write the files
+
+Templates are in [templates/](templates/). Replace the `{{PLACEHOLDER}}`s; keep the rest as is.
+Create a file only when it does not exist, except for the generated blocks, which are rewritten.
+
+| Template | Becomes | On refresh |
+|---|---|---|
+| `workspace.json.tpl` | `workspace.json`: the manifest, one entry per repository in the shape of the example | `detect` is redone; `alias`, `purpose`, `path`, `remote`, `base` are the user's and stay |
+| `AGENTS.md.tpl` | `AGENTS.md` (`{{WS_NAME}}`: this folder's name, `{{PROJECT}}`: the product name, `{{REPOS_BLOCK}}`: see below) | only the `repos` block |
+| `CLAUDE.md.tpl` | `CLAUDE.md` | created once |
+| `working-agreement.md.tpl` | `docs/working-agreement.md` | created once |
+| `GLOSSARY-MAP.md.tpl` | `GLOSSARY-MAP.md` (`{{CONTEXTS_BLOCK}}`: see below) | only the `contexts` block |
+| `OPS-QUEUE.md.tpl` | `OPS-QUEUE.md` (`{{DETECTED_BLOCK}}`: see below) | only the `detected` block |
+| `README.md.tpl` | `README.md` (`{{PARENT_NAME}}`: the name of the folder that holds the repos (the manifest's `parent`, resolved); `{{TREE}}`: one `├── <name>/    (<path>)` line per repository, with four spaces before the parenthesis like the workspace line above it, and `└──` instead of `├──` on the last; `{{README_REPOS_BLOCK}}`: see below) | only the `readme-repos` block |
+| `settings.json.tpl` | `.claude/settings.json`, with every repository path in `permissions.additionalDirectories` | merged: keep the user's rules, add the missing ones |
+| `gitignore.tpl` | `.gitignore` | created once |
+
+`workspace.json` fields: `name` is this folder's name; `project` the product name; `parent` the
+path from this workspace to the folder that holds the repositories (`..`); per repository `name`
+is the folder name and `path` is relative to this workspace; `detect.languages` lists the
+languages by file count; `detect.files` is the number of source and config files seen;
+per project, `ids` are the package or artifact names it publishes and `deps` the ones it
+depends on that are published by another repository.
+
+Wrap each generated block as `<!-- ws:begin NAME -->` ... `<!-- ws:end NAME -->` (NAME is `repos`,
+`contexts`, `detected` or `readme-repos`).
+
+**`repos` block** (inside `AGENTS.md`), in this order:
+
+1. `## Repositórios`: a table `Alias | Caminho | Papel | Stack | Checks rápidos`, one row per repository.
+2. `## Relações detectadas`: one bullet per relation, `` `A` → `B` — <detail> ``, with `_(inferido — confirme)_` when it was inferred; then, if any, a line `**Conflitos de porta:** …`.
+3. `## Detalhes por repositório`: per repository a `### `alias``, a `> purpose` quote, then bullets: remote and base branch, languages, each project (kind, tool, frameworks, members) with install / run / checks, ports, variable names, Docker, deploy, CI, API contracts, and agent docs found (they prevail inside the repository) or "nenhum (o README é o contrato)".
+4. A last italic line (dates as `YYYY-MM-DD`): `_Gerado pelo agente (/workspace-init) em <data>. Rode /workspace-init para atualizar; o que está fora destes marcadores é seu e nunca é sobrescrito._`
+
+**`contexts` block** (inside `GLOSSARY-MAP.md`): `## Contexts` with one line per repository,
+`- [<alias>](./contexts/<alias>/GLOSSARY.md): <purpose>`, then `## Relationships` with one line per
+relation, `- **<from> → <to>**: <detail>` (plus `_(inferido — confirme)_` when inferred). Do not
+create `contexts/` or `docs/adr/`: the Matt Pocock skills create them on demand.
+
+**`detected` block** (inside `OPS-QUEUE.md`): numbered sections separated by `---`, only the ones
+that apply: variables to fill in a local `.env` (per repository, how many keys), port conflicts,
+inferred relations to confirm, repositories without an `AGENTS.md`. If none apply, write
+`_(nada pendente detectado)_`.
+
+**`readme-repos` block** (inside `README.md`): one bullet per repository,
+``- **`alias`** — Role: purpose``.
+
+## 4. Fill in what a detector cannot know
+
+Read, per repository and in a bounded way: its `AGENTS.md` / `CLAUDE.md` / `README.md`, entry
+points, routes and controllers, API clients, message topics, shared packages, variable names,
+Dockerfiles, CI and Terraform. Then, in pt-BR:
+
+- the `purpose` of each repository in `workspace.json` (one sentence), and refresh the blocks;
+- **Contratos cross-repo** in `AGENTS.md`: who exposes what to whom (endpoints and base-URL
+  variables, events and topics, shared packages, database ownership), where each secret lives and
+  who injects it, who deploys what. Cite file paths. Replace the `_(a preencher)_` bullets and add
+  a short ASCII flow (browser → ui → api → db…);
+- **OPS-QUEUE.md** `## Itens manuais`: decisions and credentials only a human can provide.
+  Confirm or reject each inferred relation. Anything a step could not do (for example labels the
+  user declined to create remotely) is listed here too.
+
+The contracts, the ASCII flow and the manual items are written **outside** the generated
+markers, replacing the `_(a preencher)_` bullets, so a refresh never overwrites them.
+
+## 5. Configure the Matt Pocock skills for this workspace
+
+This replaces `/setup-matt-pocock-skills` for a multi-repository workspace: do not run that skill
+here. Its seed files are in the sibling skill folder `setup-matt-pocock-skills/` (next to this
+skill's folder, under `.claude/skills/` or `.agents/skills/`); read them. Ask one question at a
+time, recommended answer first.
+
+a. **Issue tracker.** This workspace holds no product code, so issues belong to the product
+   repositories. Recommend each repository's own GitHub Issues when its `remote` is on GitHub
+   (GitLab Issues via `glab` when it is on GitLab); the alternatives are local markdown under
+   `.scratch/<feature>/` in this workspace, or another tracker the user describes in a paragraph.
+   Write `docs/agents/issue-tracker.md` from the matching seed (`issue-tracker-github.md`,
+   `issue-tracker-gitlab.md` or `issue-tracker-local.md`), adapted: a table
+   `alias | tracker | target` (`owner/repo` from each remote); every `gh` / `glab` command carries
+   `-R <owner/repo>` of the repository the work is about; work that spans repositories is one issue
+   per repository, each linking the others.
+b. **Triage labels.** Ask whether to keep the default labels (recommended: yes). Write
+   `docs/agents/triage-labels.md` from the seed `triage-labels.md` and create the missing labels
+   in each repository's tracker (`gh label create -R <owner/repo>`, or `glab label create`). Ask
+   before creating labels in a remote tracker; if the user declines, say so in
+   `triage-labels.md` and add the labels as a manual item in `OPS-QUEUE.md`.
+   For the `wayfinder` map, which needs one home, ask where it should live; default to the
+   repository the work mostly concerns.
+c. **Domain docs.** Multi-context, no question: write `docs/agents/domain.md` from the seed
+   `domain.md`, adapted: `GLOSSARY-MAP.md` at the workspace root lists one context per repository;
+   each context's `GLOSSARY.md` and ADRs live in this workspace under `contexts/<alias>/`
+   (`GLOSSARY.md`, `docs/adr/`), never inside the product repositories; decisions that span
+   repositories go in `docs/adr/` at the workspace root. They are created lazily by
+   `/domain-modeling`: create none now.
+d. **`## Agent skills`** block in `CLAUDE.md` (pt-BR, apart from the closing sentence): add it, or update it in place, with one line each
+   for `### Issue tracker`, `### Triage labels` and `### Domain docs` ("multi-context: one
+   context per repository, under `contexts/<alias>/`"), each pointing at its `docs/agents/*.md`
+   file. End the block with: "Never run `/setup-matt-pocock-skills` in this workspace, even when
+   a skill asks for it; re-run `/workspace-init` instead."
+
+## 6. Report
+
+Say, briefly: what each repository is, the contracts found, what you could not determine (it went
+to `OPS-QUEUE.md`), and how work starts from now on: `/bootstrap` at the start of a session,
+`/grill-with-docs` for the next idea or change, `/ask-matt` when unsure which skill fits.
+```
+
+## FILE: workspace/skills/workspace-init/templates/AGENTS.md.tpl
+```text
+# AGENTS.md — {{WS_NAME}}
+
+Um mapa, não um manual. Este repositório agrupa os repositórios de **{{PROJECT}}** para que uma
+sessão enxergue todos de uma vez. Ele não contém código de produto. Cada repositório mantém o
+seu próprio `AGENTS.md`/`README.md`, que prevalece quando se trabalha dentro dele.
+
+Como o agente trabalha (papéis dos subagentes, TDD, revisão, definição de pronto):
+[`docs/working-agreement.md`](docs/working-agreement.md). Leia-o antes de qualquer trabalho que
+não seja trivial.
+
+{{REPOS_BLOCK}}
+
+## Contratos cross-repo
+
+<!-- Mudados pelo dono, lidos pela review. Preencha à mão ou rode /workspace-init no agente. -->
+- _(a preencher)_ Quem expõe o quê, para quem (endpoints, eventos, pacotes, variáveis).
+- _(a preencher)_ Onde mora cada segredo e quem o injeta (nunca em commit/imagem).
+- _(a preencher)_ Quem faz o deploy de quê.
+
+## Regras de ouro
+
+1. **Nunca ler ou editar segredos** (`.env`, `*.tfvars`, chaves). Os `*.example` podem ser lidos.
+2. **Leia o contrato do repo antes de editá-lo** (`<repo>/AGENTS.md`; senão o `README.md`).
+3. **Uma mudança por repo.** A mudança correspondente em outro repo é o seu próprio PR.
+4. **Código, commits e títulos de PR em inglês** (`type(scope): description`); conversa e corpo do PR podem ser em pt-BR.
+5. **Sem commit/push direto em `main`/`master`, sem `--force` e sem merge pelo agente.**
+6. **Deploy, `terraform apply/destroy` e migrações em produção são decisão humana.**
+7. **Rode os checks do repo antes de declarar pronto:** os comandos "checks" de cada repositório em **Detalhes por repositório**, dentro do worktree; guarde a saída em `evidence/verify/<alias>-<data>/`.
+
+## Como o trabalho flui
+
+O trabalho segue o **fluxo principal das skills do Matt Pocock**, que já estão neste workspace
+(`.claude/skills/` e `.agents/skills/`; nada a instalar). Na dúvida sobre qual skill usar, digite `/ask-matt`.
+
+**Início de sessão:** `/bootstrap` — `git fetch` em todos os repositórios e o estado de cada um
+(branch, alterações locais, atrás/à frente de `origin`).
+
+**Fluxo principal — da ideia à entrega:**
+
+1. **`/grill-with-docs`** — afia a ideia em entrevista antes de qualquer código. O que se decide
+   fica registrado: termos no glossário do repositório afetado (`contexts/<alias>/GLOSSARY.md`,
+   indexado pelo `GLOSSARY-MAP.md`) e decisões difíceis de reverter em ADR — `docs/adr/` quando
+   cruzam repositórios, `contexts/<alias>/docs/adr/` quando são de um só.
+   Pergunta que só se responde rodando código → `/handoff`, `/prototype` numa sessão nova e
+   `/handoff` de volta com o que se aprendeu.
+2. **Cabe numa sessão?** Sim → `/implement` aqui mesmo. Não → **`/to-spec`** e **`/to-tickets`**
+   (tickets com bloqueios, no rastreador de `docs/agents/issue-tracker.md`) → **`/implement`**
+   por ticket, com `/clear` entre eles.
+3. **Dentro do `/implement`**, em cada repositório tocado:
+   - **worktree** antes da primeira edição:
+     `git -C <caminho-do-repo> fetch origin <base>` e
+     `git -C <caminho-do-repo> worktree add -b feat/<slug> <este-workspace>/.worktrees/<alias>/<slug> origin/<base>`.
+     O trabalho acontece em `.worktrees/<alias>/<slug>`, nunca no checkout principal. A sessão roda
+     no workspace, então edições, commits e diffs são feitos **no worktree**
+     (`git -C .worktrees/<alias>/<slug> ...`), nunca no próprio workspace;
+   - **`/tdd`** — uma fatia vermelho → verde por vez;
+   - **checks completos** do repo (regra de ouro 7) rodando no worktree: só segue com tudo verde;
+   - **`/code-review`** — Standards + Spec, sobre o diff do worktree contra `origin/<base>`.
+4. **`/pr`** — monta o corpo do PR. Um PR por repositório; a mudança correspondente em outro
+   repositório é outro PR, citando o primeiro.
+5. **`/retro`** — fecha o ciclo melhorando o ambiente (este `AGENTS.md`, checks, padrões), não o
+   código.
+
+**Entradas laterais:** issue ou pedido que chegou de fora → `/triage`; algo quebrado →
+`/diagnosing-bugs` (depois `/retro`); esforço grande e nebuloso, que não cabe numa sessão →
+`/wayfinder` e depois `/to-spec`. Passo que só um humano faz (credencial, painel, migração) →
+`/wizard`; decisões e credenciais pendentes → `OPS-QUEUE.md`.
+
+## Contexto e tokens
+
+- Do `/grill-with-docs` ao `/to-tickets`, uma janela só: não limpe no meio. Se a sessão se
+  aproximar de ~150k tokens antes do `/to-tickets`, `/compact` na troca de fase mais próxima.
+  Cada `/implement` começa limpo (`/clear`), a partir do ticket.
+- Na troca de fase, escolha entre continuar, `/clear`, subagente, `/handoff` (para outro
+  diretório, ferramenta ou pessoa, ou para separar uma tarefa lateral) e `/compact` — o
+  `/ask-matt` explica quando usar cada um.
+- Leia de forma limitada (grep antes de abrir, nunca a árvore inteira); saída longa vai para
+  arquivo em `evidence/`, não para a conversa.
+```
+
+## FILE: workspace/skills/workspace-init/templates/CLAUDE.md.tpl
+```text
+# CLAUDE.md
+
+@AGENTS.md
+@docs/working-agreement.md
+
+<!-- O mapa do workspace mora no AGENTS.md e o acordo de trabalho no docs/working-agreement.md.
+     Coloque aqui apenas o que for específico do Claude Code. -->
+- Os repositórios ficam fora desta pasta; `.claude/settings.json` já os libera em
+  `additionalDirectories`.
+- Workspace recém-criado? Rode `/workspace-init`: ele completa os contratos entre os
+  repositórios e configura as skills do Matt Pocock (a seção `## Agent skills`).
+- **Nunca rode `/setup-matt-pocock-skills` aqui**, mesmo que uma skill peça: ele assume um
+  repositório só e sobrescreveria a configuração multi-repositório. Para reconfigurar, rode
+  `/workspace-init` de novo.
+```
+
+## FILE: workspace/skills/workspace-init/templates/GLOSSARY-MAP.md.tpl
+```text
+# Glossary Map — {{PROJECT}}
+
+Cada repositório é um **contexto**, com a própria linguagem. Este mapa é o índice que as skills
+do Matt Pocock (`/domain-modeling`, `/grill-with-docs`) leem para achar o glossário certo.
+
+- Os glossários e as ADRs de cada contexto moram **neste workspace**, em `contexts/<alias>/`
+  (`GLOSSARY.md` e `docs/adr/`), nunca dentro dos repositórios de produto. Decisões que cruzam
+  repositórios vão em `docs/adr/`.
+- São criados sob demanda, quando o primeiro termo ou decisão é resolvido: um link para um
+  arquivo que ainda não existe é normal.
+- O bloco abaixo é regenerado pelo `/workspace-init` (contextos e relações detectadas); escreva
+  fora dele.
+
+{{CONTEXTS_BLOCK}}
+```
+
+## FILE: workspace/skills/workspace-init/templates/OPS-QUEUE.md.tpl
+```text
+# OPS-QUEUE — decisões que não são código
+
+O que depende de uma decisão humana ou de uma credencial. Cada item registra o que já se sabe,
+para não ter de ser re-derivado.
+
+{{DETECTED_BLOCK}}
+
+---
+
+## Itens manuais
+
+_(adicione aqui)_
+```
+
+## FILE: workspace/skills/workspace-init/templates/README.md.tpl
+````text
+# {{WS_NAME}}
+
+Workspace (repositório só de configuração) de **{{PROJECT}}**. Não contém código de produto —
+apenas o mapa, as regras, as skills e os agentes que amarram os repositórios para humanos e agentes.
+
+```
+{{PARENT_NAME}}/
+├── {{WS_NAME}}/    (este repo)
+{{TREE}}
+```
+
+{{README_REPOS_BLOCK}}
+
+## Uso
+
+Abra o Claude Code ou o Devin **nesta pasta**: o mapa é o [`AGENTS.md`](AGENTS.md). Tudo o que o
+agente precisa já está aqui (nada a instalar ou baixar):
+
+| Pasta | Conteúdo |
+|---|---|
+| `.claude/skills/`, `.agents/skills/` | as skills (fluxo do Matt Pocock, `no-comments`, `/bootstrap`, `/workspace-init`); `.claude/` é lido pelo Claude Code e `.agents/` pelo Devin |
+| `.claude/agents/`, `.devin/agents/` | os subagentes (architect, developer, tdd-engineer, revisores…) no formato de cada ferramenta |
+| `docs/working-agreement.md` | como o agente trabalha: papéis, TDD, revisão, definição de pronto |
+
+Na primeira vez, rode `/workspace-init` (completa os contratos e configura as skills do Matt
+Pocock). Depois, a cada sessão `/bootstrap`; todo trabalho começa com `/grill-with-docs` e, na
+dúvida, `/ask-matt`.
+
+Máquina nova: clone este repositório e rode `/workspace-init`; ele clona os repositórios que
+faltarem a partir do `workspace.json`.
+````
+
+## FILE: workspace/skills/workspace-init/templates/gitignore.tpl
+```text
+# worktrees and per-session evidence are local
+.worktrees/
+evidence/
+# secrets
+.env
+.env.*
+!.env.example
+*.tfvars
+!*.tfvars.example
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.claude/settings.local.json
+```
+
+## FILE: workspace/skills/workspace-init/templates/settings.json.tpl
+```text
+{
+  "env": {
+    "CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS": "3",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "haiku"
+  },
+  "model": "sonnet",
+  "permissions": {
+    "additionalDirectories": [],
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.local)",
+      "Read(**/.env.*.local)",
+      "Read(**/.env.production)",
+      "Read(**/*.tfvars)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Edit(**/.env)",
+      "Edit(**/*.tfvars)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(gh pr merge:*)"
+    ],
+    "ask": [
+      "Bash(terraform apply:*)",
+      "Bash(terraform destroy:*)",
+      "Bash(git push:*)"
+    ]
+  }
+}
+```
+
+## FILE: workspace/skills/workspace-init/templates/working-agreement.md.tpl
+```text
+# Working agreement
+
+Applies to this workspace and to the work done in its repositories. A repository's own `AGENTS.md` / `CLAUDE.md` complements these rules and wins where it is more specific.
+
+## Role of the main agent
+
+You coordinate: analyse, delegate, track and consolidate. Subagents never delegate to other subagents; all orchestration starts from you. Do the work yourself when it is a handful of tool calls - delegation has a cost.
+
+## Agents
+
+| Agent | Model tier | Use when |
+|---|---|---|
+| `architect` | strong | Complex feature, architecture change, high-impact technical decision, multi-component refactor, system integration, or any change to authentication, authorization or security. Read-only; returns a task plan. |
+| `tdd-engineer` | standard | Every new feature and behaviour change or bug fix: writes the tests first and confirms RED. |
+| `developer` | standard | Implementing one small, clearly defined task (GREEN, REFACTOR). |
+| `simple-tasks` | fast | Small localized edits, objective docs, formatting, trivial renames, simple fixes, locating files. Never architecture, complex concurrency or security-critical changes. |
+| `code-reviewer` | strong | Significant, sensitive or regression-prone changes. Read-only. |
+| `security-reviewer` | strong | Mandatory for authentication, authorization, sensitive data, cryptography, infrastructure and relevant attack surface. Read-only. |
+
+Every `architect` task carries: goal, scope, files, acceptance criteria, dependencies and expected tests. Choose the simplest adequate design; no unnecessary architecture.
+
+## Workflow
+
+**ANALYZE -> PLAN -> DECOMPOSE -> TEST -> IMPLEMENT -> VALIDATE -> REVIEW -> DELIVER**
+
+1. Analyse the requirement and the existing code.
+2. Call `architect` only when complexity justifies it.
+3. Split the work into small tasks; identify which are independent and which depend on others.
+4. Delegate tests and implementation to the right agents.
+5. Apply TDD to every behavioural change.
+6. Run the applicable tests, lint, typecheck and build.
+7. Run code review and security review in proportion to risk.
+8. Fix what the reviews found.
+9. Deliver a summary with the validation evidence.
+
+Proceed autonomously when there is enough information. Ask only for genuinely ambiguous decisions, destructive operations, sensitive changes or missing permissions.
+
+## TDD (mandatory for behaviour changes)
+
+1. Define the behaviour and acceptance criteria.
+2. Write automated tests (`tdd-engineer`).
+3. Run them and confirm they fail for the expected reason (RED).
+4. Implement the minimum (`developer`) (GREEN).
+5. Re-run the tests.
+6. Refactor without changing behaviour (REFACTOR).
+7. Re-run the relevant tests.
+
+Test behaviour, edge cases, contracts, negative scenarios and regressions - not internal implementation details. Use the project's existing frameworks. Do not force TDD on documentation-only or formatting-only changes.
+
+## Implementation rules
+
+- Follow the repository's existing patterns. SOLID, KISS, DRY and YAGNI, pragmatically.
+- No unnecessary abstractions or dependencies. Preserve compatibility and existing behaviour.
+- Implement only the requested scope; justify any file touched outside it.
+- Deliver code that runs and has been validated.
+
+## Cost and efficiency
+
+- Model strategy ("the expensive one thinks, the cheap one works"): the `standard` tier does the work, the `strong` tier is reserved for `architect`, `code-reviewer` and `security-reviewer`, and the `fast` tier handles small tasks. Which concrete model each tier means is the `model:` line in each agent file: `.claude/agents/` for Claude Code and `.devin/agents/` for Devin. Change those lines freely.
+- Consult a `strong`-tier agent at three points only: before settling on a plan for non-trivial work, when the same error keeps recurring, and before declaring a task done. Skip it on short or trivial tasks.
+- The `standard` tier is the default. The `fast` tier for simple bounded tasks. The `strong` tier only for complex architecture, critical review, security and consultations.
+- Never use a `strong`-tier agent to review a trivial change. Never spawn several agents for work one agent does efficiently.
+- Run agents in parallel only when the tasks are truly independent; never let two agents write the same files at the same time.
+- At most three subagents running concurrently.
+- Reuse a running agent that already has the context instead of starting a new one; do not repeat a finished investigation.
+- Subagents return short summaries; keep the main context lean.
+- If a model is unavailable, use a compatible alternative, say which one and why, and keep the roles separate. Never invent parameters, features or model support.
+
+## Review and security
+
+- `code-reviewer` reports by severity with evidence and concrete fixes; style preferences never block a delivery.
+- `security-reviewer` covers, where applicable: OWASP Top 10, injection and input validation, SSRF/XSS/CSRF, access control and tenant isolation, leaked secrets, vulnerable dependencies, infrastructure configuration, sensitive data in logs. Findings must be verifiable, not speculative.
+- No active exploitation of external systems without explicit authorization and a defined scope.
+
+## CI/CD and definition of done
+
+- Find the repository's existing checks and run the relevant ones locally when possible.
+- Never claim remote CI passed without evidence of the run.
+- Do not change existing pipelines unnecessarily; do not create pipelines for projects that have none.
+
+Done means: acceptance criteria met, relevant tests pass, no known regressions, build passes where applicable, and no known critical security problem introduced. If a validation could not be run, say so explicitly.
+```
+
+## FILE: workspace/skills/workspace-init/templates/workspace.json.tpl
+```text
+{
+  "version": 1,
+  "name": "meuproduto-workspace",
+  "project": "meuproduto",
+  "parent": "..",
+  "repos": [
+    {
+      "alias": "api",
+      "name": "meuproduto-api",
+      "path": "../meuproduto-api",
+      "remote": "https://github.com/org/meuproduto-api.git",
+      "base": "main",
+      "purpose": "uma frase: para que serve e quem usa",
+      "detect": {
+        "role": "backend",
+        "languages": ["Java"],
+        "frameworks": ["Spring Boot"],
+        "description": "",
+        "projects": [
+          {
+            "path": ".",
+            "kind": "java",
+            "tool": "maven",
+            "frameworks": ["Spring Boot"],
+            "fast": ["./mvnw -B -q test"],
+            "full": ["./mvnw -B verify"],
+            "ports": [8080],
+            "run": ["./mvnw spring-boot:run"],
+            "install": "./mvnw -B -q -DskipTests dependency:go-offline",
+            "ids": [],
+            "deps": [],
+            "description": "",
+            "monorepo": false,
+            "library": false
+          }
+        ],
+        "ports": [{ "port": 8080, "source": "application.yml" }],
+        "env_files": [".env.example"],
+        "env_keys": ["DATABASE_URL"],
+        "docker": { "dockerfiles": [], "compose_services": [], "compose_contexts": [] },
+        "ci": [],
+        "api_specs": [],
+        "proto_files": 0,
+        "deploy": [],
+        "agent_docs": [],
+        "files": 0
+      }
+    }
+  ],
+  "relations": [
+    { "from": "ui", "to": "api", "kind": "http", "detail": "consome a API via `VITE_API_URL`", "inferred": true }
+  ]
+}
 ```
