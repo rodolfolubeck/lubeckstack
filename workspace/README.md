@@ -1,4 +1,4 @@
-# workspace: configure a product with lubeckstack
+# workspace: configure a product with rlstack
 
 A **workspace** is one configuration-only repository per **product**. It sits next to the product's
 repositories (API, UI, infra…) so that one session sees all of them, and it carries everything the
@@ -22,8 +22,8 @@ Open Claude Code or Devin in the folder that will hold the workspace and its rep
 (replace the list with your product's repositories: local paths, git URLs or `owner/name`):
 
 ```text
-Create a product workspace with lubeckstack. Repositories: <repo 1>, <repo 2>, <repo 3>. Product name: <name>.
-1. Clone https://github.com/rodolfolubeck/lubeckstack into a temporary folder (or use REBUILD.md if I give you the file) and read workspace/README.md.
+Create a product workspace with rlstack. Repositories: <repo 1>, <repo 2>, <repo 3>. Product name: <name>.
+1. Clone https://github.com/rodolfolubeck/rlstack into a temporary folder (or use REBUILD.md if I give you the file) and read workspace/README.md.
 2. Create the folder <name>-workspace next to the repositories and run `git init` in it.
 3. Ask me which tool(s) I use (Claude Code, Devin, or both). For Devin, ask which preset to use (devin, anthropic or free) and check `devin models`.
 4. Copy the files exactly as the "What goes where" table says, only for the tool(s) I use.

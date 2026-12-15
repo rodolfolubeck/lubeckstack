@@ -1,4 +1,4 @@
-# lubeckstack
+# rlstack
 
 Portable AI-engineering setup for **Claude Code** and **Devin**. Self-contained: plain text only (Markdown, JSON, YAML). No installer, no binaries, no downloads, no plugin marketplace, no dependencies. Copy the folders and you are done, even on a locked-down machine.
 
@@ -25,7 +25,7 @@ Claude Code and/or Devin CLI must already be installed and working on the machin
 With Claude Code or Devin already installed, open it on the target machine and paste:
 
 ```text
-Apply the lubeckstack setup from https://github.com/rodolfolubeck/lubeckstack to this machine. Claude Code and/or Devin are already installed; do not install or update them.
+Apply the rlstack setup from https://github.com/rodolfolubeck/rlstack to this machine. Claude Code and/or Devin are already installed; do not install or update them.
 1. Clone it into a temporary folder and read its README.md first.
 2. Ask me which tool(s) to set up (Claude Code, Devin, or both) and, for Devin, which model preset (devin, anthropic or free). Use `devin models` to see what my plan allows.
 3. Back up any existing CLAUDE.md, AGENTS.md, settings.json, config.json, agents and skills before copying, and merge settings.json/config.json instead of overwriting them.

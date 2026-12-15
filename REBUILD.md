@@ -13,7 +13,7 @@ This file carries **every other file of the repository, byte for byte**, plus a 
 
 The full path on a new machine is therefore three steps: (1) rebuild the repository from this file, (2) apply the global setup to your tools, (3) create a workspace for each product. This file is only step 1.
 
-- Files carried: **134** (354,536 bytes in total).
+- Files carried: **134** (354,512 bytes in total).
 - Not carried: `REBUILD.md` itself (you already have it) and `.git/` (history is not part of the tree).
 - All carried files are UTF-8 text with LF line endings, no BOM, no tabs, no trailing spaces, and each ends with exactly one final newline. There are no binaries and no executable bits.
 
@@ -130,7 +130,7 @@ SHA-256 of the exact bytes of each file, and its size in bytes.
 |---|---|---|
 | b7893542f4ea1ff26dda380d800b13f9a79eae79a655c93689aaf72662cbdea0 | 53 | .gitattributes |
 | 96b4fce870685e21db3743599c3bddfa818acd5949846a90f80cbaa4b0962a97 | 102 | .gitignore |
-| dc6d08dc82970923e7aadbed62c42efeb6a4903d59a1fdc18456cc8544c76941 | 10332 | README.md |
+| fc3ce65644e880bd058ce11b3fd7af62758e473302b066fd8e600a6a33d2011a | 10320 | README.md |
 | c790bb764afe860420a22f0c1ff93d1c2ea754b60b1a83f431f4e0d26e9c9594 | 5927 | claude/CLAUDE.md |
 | badd7248e5dcd3fb9b34c5a92f52945fdd599146d0c4de94aff5cb3c76ddb8d0 | 2336 | claude/agents/architect.md |
 | b8b104f1be7ca90b926ead113f022de9fd68842cc0d81606fd157763effa4c7c | 2401 | claude/agents/code-reviewer.md |
@@ -249,7 +249,7 @@ SHA-256 of the exact bytes of each file, and its size in bytes.
 | 405dac7dbcef4e319f421b8361abc6e53172aee8014c8dc2f5111bf94e70a5e4 | 359 | third-party/mattpocock-skills/NOTICE.md |
 | bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e | 1067 | third-party/pstack/LICENSE |
 | 07a602150735cef321ace862c5516ab8074a397a834bf3f1beea2952ee58b370 | 622 | third-party/pstack/NOTICE.md |
-| 1846f01b05ed160519fb91733f757e82076cd52b7661bbce0130d0e7ef48dd5a | 5115 | workspace/README.md |
+| b4784c037f7632a7fb78843afefa205e10f34a1d4a58de90b2d6095b36bbc5f4 | 5103 | workspace/README.md |
 | 06975e89af4a42b2597f37dec086466773d1d5d0574848213b75b4a6e39684cd | 791 | workspace/skills/bootstrap/SKILL.md |
 | a0ab8743da3c8a7e9a8977dee3fa5cac9d9e35cfafb278d6db5963d2be310a7e | 4137 | workspace/skills/workspace-init/DETECT.md |
 | d0cfa6561d2ee7257208486662fa0e5e7b407da958a312c1cbba39877b77eef6 | 10541 | workspace/skills/workspace-init/SKILL.md |
@@ -285,7 +285,7 @@ SHA-256 of the exact bytes of each file, and its size in bytes.
 
 ## FILE: README.md
 ````text
-# lubeckstack
+# rlstack
 
 Portable AI-engineering setup for **Claude Code** and **Devin**. Self-contained: plain text only (Markdown, JSON, YAML). No installer, no binaries, no downloads, no plugin marketplace, no dependencies. Copy the folders and you are done, even on a locked-down machine.
 
@@ -312,7 +312,7 @@ Claude Code and/or Devin CLI must already be installed and working on the machin
 With Claude Code or Devin already installed, open it on the target machine and paste:
 
 ```text
-Apply the lubeckstack setup from https://github.com/rodolfolubeck/lubeckstack to this machine. Claude Code and/or Devin are already installed; do not install or update them.
+Apply the rlstack setup from https://github.com/rodolfolubeck/rlstack to this machine. Claude Code and/or Devin are already installed; do not install or update them.
 1. Clone it into a temporary folder and read its README.md first.
 2. Ask me which tool(s) to set up (Claude Code, Devin, or both) and, for Devin, which model preset (devin, anthropic or free). Use `devin models` to see what my plan allows.
 3. Back up any existing CLAUDE.md, AGENTS.md, settings.json, config.json, agents and skills before copying, and merge settings.json/config.json instead of overwriting them.
@@ -5929,7 +5929,7 @@ Vendored unmodified from https://github.com/backnotprop/pstack (MIT, copyright L
 
 ## FILE: workspace/README.md
 ````text
-# workspace: configure a product with lubeckstack
+# workspace: configure a product with rlstack
 
 A **workspace** is one configuration-only repository per **product**. It sits next to the product's
 repositories (API, UI, infra…) so that one session sees all of them, and it carries everything the
@@ -5953,8 +5953,8 @@ Open Claude Code or Devin in the folder that will hold the workspace and its rep
 (replace the list with your product's repositories: local paths, git URLs or `owner/name`):
 
 ```text
-Create a product workspace with lubeckstack. Repositories: <repo 1>, <repo 2>, <repo 3>. Product name: <name>.
-1. Clone https://github.com/rodolfolubeck/lubeckstack into a temporary folder (or use REBUILD.md if I give you the file) and read workspace/README.md.
+Create a product workspace with rlstack. Repositories: <repo 1>, <repo 2>, <repo 3>. Product name: <name>.
+1. Clone https://github.com/rodolfolubeck/rlstack into a temporary folder (or use REBUILD.md if I give you the file) and read workspace/README.md.
 2. Create the folder <name>-workspace next to the repositories and run `git init` in it.
 3. Ask me which tool(s) I use (Claude Code, Devin, or both). For Devin, ask which preset to use (devin, anthropic or free) and check `devin models`.
 4. Copy the files exactly as the "What goes where" table says, only for the tool(s) I use.
