@@ -1,7 +1,7 @@
 ---
 name: tdd-engineer
 description: Test engineer for the Red-Green-Refactor cycle. Use for every new feature and every behaviour change or bug fix - FIRST to write automated tests from the acceptance criteria and confirm they fail for the expected reason (RED), and again after implementation to verify and strengthen coverage. Also use to add regression tests or assess test gaps. Not for documentation-only or formatting-only changes.
-model: sonnet
+model: swe-2-medium
 allowed-tools:
   - read
   - grep

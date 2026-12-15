@@ -1,7 +1,7 @@
 ---
 name: developer
 description: Implements one small, clearly defined task or bug fix in existing code - the GREEN and REFACTOR steps after tdd-engineer has written failing tests, or a scoped task from an architect plan. Use when goal, scope, files and acceptance criteria are already known. Not for architecture decisions, and not for trivial edits that simple-tasks can handle.
-model: sonnet
+model: swe-2-medium
 allowed-tools:
   - read
   - grep

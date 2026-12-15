@@ -53,9 +53,9 @@ Already have a `config.json`? Merge the keys instead of overwriting.
 |---|---|---|
 | Global rules | `~/.claude/CLAUDE.md` | `~/.config/devin/AGENTS.md` (also reads `~/.claude/CLAUDE.md`) |
 | Skills | `~/.claude/skills/` | `~/.agents/skills/` or `~/.config/devin/skills/` |
-| Subagents | `~/.claude/agents/*.md` (`tools: Read, Bash...`, `model: haiku`) | `~/.config/devin/agents/*.md` (`allowed-tools: read, exec...`, `model: claude-haiku-5-5-low`) |
+| Subagents | `~/.claude/agents/*.md` (`tools: Read, Bash...`, `model: haiku`) | `~/.config/devin/agents/*.md` (`allowed-tools: read, exec...`, `model: swe-2-flash-medium`) |
 | Settings | `~/.claude/settings.json` | `~/.config/devin/config.json` |
-| Model strategy | Sonnet main, Opus via `/advisor opus`, Haiku subagents | Sonnet main, Opus subagents for review/design, Haiku for small tasks |
+| Model strategy | Sonnet main, Opus via `/advisor opus`, Haiku subagents | Devin's own models: `swe-2-medium` works, `swe-2-1-high` reviews/designs, `swe-2-flash-medium` small tasks |
 
 `devin/config.json` turns off Devin's import of Claude files (`read_config_from.claude = false`) so `AGENTS.md` and `CLAUDE.md` are not both loaded. If you want Devin to also read a repo's `.claude/` folder, remove that key.
 
@@ -70,7 +70,15 @@ Checked on Windows with Devin CLI 3000.17 (bundled with Devin Desktop; it is not
 - With `read_config_from.claude = false`, Devin stops reading `~/.claude/CLAUDE.md` and `~/.claude/skills` (observed). With it on (default), it reads both, so installing the skills in `~/.claude/skills` alone would already serve Devin.
 - Claude Code: repo agents, `CLAUDE.md` and `settings.json` are identical to the live config; all `SKILL.md` and agent frontmatter parse.
 
-Seen on a Devin Free account: `sonnet` is rejected as the main model ("not allowed by your organization's policies"), so `devin/config.json` leaves `agent.model` unset. Subagent `model:` values (opus, sonnet) may be rejected the same way on Free; paid plans should accept them.
+Model mapping (Claude role -> Devin model):
+
+| Role | Claude Code | Devin |
+|---|---|---|
+| Main / implementation (`developer`, `tdd-engineer`, `comment-sicko`) | `sonnet` | `swe-2-medium` |
+| Design and review (`architect`, `code-reviewer`, `security-reviewer`) | `opus` | `swe-2-1-high` |
+| Small tasks (`simple-tasks`) | `haiku` | `swe-2-flash-medium` |
+
+On a Devin **Free** account only the SWE-2 Flash family works (`swe-2-medium` and `swe-2-1-high` answer "Upgrade to Pro"). Subagents with those models then fail with "This model is no longer available for your account" (seen with `code-reviewer`). On a paid or corporate plan they should run; check `devin models` and `devin --model <name> -p "ok"` first. `devin/config.json` leaves `agent.model` unset.
 
 Not verified (needs `devin auth login`, which this repo cannot do for you):
 - Runtime behaviour of Devin subagents (tool names `read/grep/glob/edit/exec`). Models were checked with `devin models`: `opus` and `sonnet` are aliases, Haiku has no alias, so the small-task agent uses the model UID `claude-haiku-5-5-low`.

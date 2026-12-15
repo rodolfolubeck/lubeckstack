@@ -1,7 +1,7 @@
 ---
 name: architect
 description: Software architect for planning and decomposition. Use BEFORE implementation when a task involves a complex feature, an architecture change, a technical decision with significant impact, a refactor across multiple components, an integration between systems, or any change to authentication, authorization or security. Read-only - returns a plan with small verifiable tasks; never edits files. Do not use for small, clearly scoped changes.
-model: opus
+model: swe-2-1-high
 allowed-tools:
   - read
   - grep
