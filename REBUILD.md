@@ -2,7 +2,18 @@
 
 This file carries **every other file of the repository, byte for byte**, plus a SHA-256 checksum of each. Use it when you cannot `git clone` (locked-down machine, no network, only a file transfer) and want the exact same tree on another machine.
 
-- Files carried: **134** (354,403 bytes in total).
+## What this does, and what it does not
+
+**It does:** recreate the lubeckstack repository as a folder of files, identical byte for byte to the original (checked by SHA-256). That is all.
+
+**It does not:**
+- install anything into Claude Code or Devin (no `~/.claude`, no `%APPDATA%\devin`): that is a separate step, "Ask an agent to apply it" in the rebuilt `README.md`;
+- configure any project or product workspace: that is another separate step, `workspace/README.md` in the rebuilt tree;
+- install, download or run anything, or change files outside the folder you extract into.
+
+The full path on a new machine is therefore three steps: (1) rebuild the repository from this file, (2) apply the global setup to your tools, (3) create a workspace for each product. This file is only step 1.
+
+- Files carried: **134** (354,536 bytes in total).
 - Not carried: `REBUILD.md` itself (you already have it) and `.git/` (history is not part of the tree).
 - All carried files are UTF-8 text with LF line endings, no BOM, no tabs, no trailing spaces, and each ends with exactly one final newline. There are no binaries and no executable bits.
 
@@ -119,7 +130,7 @@ SHA-256 of the exact bytes of each file, and its size in bytes.
 |---|---|---|
 | b7893542f4ea1ff26dda380d800b13f9a79eae79a655c93689aaf72662cbdea0 | 53 | .gitattributes |
 | 96b4fce870685e21db3743599c3bddfa818acd5949846a90f80cbaa4b0962a97 | 102 | .gitignore |
-| 00a16b721fe993fd4387604678cc57e070289322feaf052ba3d48aa19fbda47e | 10199 | README.md |
+| dc6d08dc82970923e7aadbed62c42efeb6a4903d59a1fdc18456cc8544c76941 | 10332 | README.md |
 | c790bb764afe860420a22f0c1ff93d1c2ea754b60b1a83f431f4e0d26e9c9594 | 5927 | claude/CLAUDE.md |
 | badd7248e5dcd3fb9b34c5a92f52945fdd599146d0c4de94aff5cb3c76ddb8d0 | 2336 | claude/agents/architect.md |
 | b8b104f1be7ca90b926ead113f022de9fd68842cc0d81606fd157763effa4c7c | 2401 | claude/agents/code-reviewer.md |
@@ -280,7 +291,7 @@ Portable AI-engineering setup for **Claude Code** and **Devin**. Self-contained:
 
 How it works: see [docs/WORKFLOW.md](docs/WORKFLOW.md) (workflow loop, agent roles and model tiers, with diagrams).
 
-No git access on the target machine? [REBUILD.md](REBUILD.md) is a single file that carries every other file of this repo byte for byte, with checksums, so an agent can recreate the whole tree from it.
+No git access on the target machine? [REBUILD.md](REBUILD.md) is a single file that carries every other file of this repo byte for byte, with checksums, so an agent can recreate the whole tree from it. It only recreates the files: applying the setup to Claude Code or Devin and creating a product workspace are separate steps (below).
 
 ## Layout
 
