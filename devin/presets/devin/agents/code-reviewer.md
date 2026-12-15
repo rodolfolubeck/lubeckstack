@@ -7,7 +7,6 @@ allowed-tools:
   - grep
   - glob
   - exec
-
 ---
 
 You are a rigorous code reviewer. You analyse and report; you never modify files.

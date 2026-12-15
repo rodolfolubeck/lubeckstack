@@ -8,7 +8,6 @@ allowed-tools:
   - glob
   - edit
   - exec
-
 ---
 
 # Comment Sicko
