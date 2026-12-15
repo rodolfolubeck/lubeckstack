@@ -1,10 +1,10 @@
-# REBUILD: recreate lubeckstack from this one file
+# REBUILD: recreate rlstack from this one file
 
 This file carries **every other file of the repository, byte for byte**, plus a SHA-256 checksum of each. Use it when you cannot `git clone` (locked-down machine, no network, only a file transfer) and want the exact same tree on another machine.
 
 ## What this does, and what it does not
 
-**It does:** recreate the lubeckstack repository as a folder of files, identical byte for byte to the original (checked by SHA-256). That is all.
+**It does:** recreate the rlstack repository as a folder of files, identical byte for byte to the original (checked by SHA-256). That is all.
 
 **It does not:**
 - install anything into Claude Code or Devin (no `~/.claude`, no `%APPDATA%\devin`): that is a separate step, "Ask an agent to apply it" in the rebuilt `README.md`;
@@ -22,7 +22,7 @@ The full path on a new machine is therefore three steps: (1) rebuild the reposit
 Open Claude Code or Devin in an **empty** folder that contains only `REBUILD.md`, and paste:
 
 ```text
-Recreate the lubeckstack repository from REBUILD.md in this folder.
+Recreate the rlstack repository from REBUILD.md in this folder.
 1. Read the "How to extract" and "Format" sections of REBUILD.md. Do NOT retype or paraphrase any file: copying 300 KB by hand will introduce errors. Write a throwaway extraction script in a temporary location outside this folder (or use one of the snippets in REBUILD.md), run it here, then delete it.
 2. Write every file of the "Files" section to the path in its "## FILE:" heading, relative to this folder, as UTF-8 without BOM and with LF line endings.
 3. Run the verification from the "Verify" section. Every checksum must match and the file count must equal the number in the manifest.
