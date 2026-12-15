@@ -4,6 +4,8 @@ Portable AI-engineering setup for **Claude Code** and **Devin**. Self-contained:
 
 How it works: see [docs/WORKFLOW.md](docs/WORKFLOW.md) (workflow loop, agent roles and model tiers, with diagrams).
 
+No git access on the target machine? [REBUILD.md](REBUILD.md) is a single file that carries every other file of this repo byte for byte, with checksums, so an agent can recreate the whole tree from it.
+
 ## Layout
 
 | Folder | Goes to | Contents |
