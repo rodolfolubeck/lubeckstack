@@ -10,17 +10,5 @@
   "effortLevel": "medium",
   "enableWorkflows": true,
   "autoUpdatesChannel": "latest",
-  "theme": "auto",
-  "enabledPlugins": {
-    "floorplan@floorplan": true,
-    "mattpocock-skills@claude-plugins-official": true
-  },
-  "extraKnownMarketplaces": {
-    "floorplan": {
-      "source": {
-        "source": "github",
-        "repo": "haydenschmitty/floorplan"
-      }
-    }
-  }
+  "theme": "auto"
 }

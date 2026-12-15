@@ -1,0 +1,11 @@
+{
+  // Devin CLI / Devin Local user config. Aliases come from the Devin docs (opus, sonnet, swe, ...).
+  "agent": {
+    "model": "sonnet"
+  },
+  // devin/AGENTS.md replaces ~/.claude/CLAUDE.md, so Claude import is off to avoid duplicated rules.
+  // Set to true (or delete) to also read project .claude/ files and ~/.claude/CLAUDE.md.
+  "read_config_from": {
+    "claude": false
+  }
+}
