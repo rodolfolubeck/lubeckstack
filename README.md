@@ -63,11 +63,16 @@ Already have a `config.json`? Merge the keys instead of overwriting.
 
 The cloud agent runs in its own VM and does not read your home folder. Account-level pieces (Playbooks, Knowledge, Secrets, Blueprints) live in the web app, not in files. Skills, however, are discovered per repo: to give the cloud agent these skills, commit `skills/` into a repository as `.agents/skills/` (and `AGENTS.md` at its root, under 16 KiB). Devin's CLI does not read Knowledge, Playbooks or Secrets from your account.
 
-## Not verified
+## Verified / not verified
 
-Written from the Devin and Claude Code documentation, not tested on a Devin install:
-- Devin subagent tool names (`read, grep, glob, edit, exec`) and the `swe` alias; Claude-style names are not documented there.
-- Whether Devin ignores unknown `SKILL.md` keys (for example `disable-model-invocation`) and loads supporting `references/` files.
+Checked on Windows with Devin CLI 3000.17 (bundled with Devin Desktop; it is not on PATH, run `...\Programs\Devin\resources\app\extensions\windsurf\devin\bin\devin.exe`) and Claude Code:
+- `devin doctor` loads all 7 subagent profiles; `devin rules list` shows `devin/AGENTS.md`; `devin skills list` shows all 28 skills.
+- With `read_config_from.claude = false`, Devin stops reading `~/.claude/CLAUDE.md` and `~/.claude/skills` (observed). With it on (default), it reads both, so installing the skills in `~/.claude/skills` alone would already serve Devin.
+- Claude Code: repo agents, `CLAUDE.md` and `settings.json` are identical to the live config; all `SKILL.md` and agent frontmatter parse.
+
+Not verified (needs `devin auth login`, which this repo cannot do for you):
+- Runtime behaviour of Devin subagents: `swe` alias, tool names `read/grep/glob/edit/exec`, and whether a model is allowed by your plan (`devin models`).
+- Whether Devin ignores unknown `SKILL.md` keys at run time (they load without errors).
 - Haiku is not a documented Devin alias, so small tasks use `swe` there.
 
 ## Contents notes
