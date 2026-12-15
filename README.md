@@ -26,56 +26,12 @@ Apply the lubeckstack setup from https://github.com/rodolfolubeck/lubeckstack to
 1. Clone it into a temporary folder and read its README.md first.
 2. Ask me which tool(s) to set up (Claude Code, Devin, or both) and, for Devin, which model preset (devin, anthropic or free). Use `devin models` to see what my plan allows.
 3. Back up any existing CLAUDE.md, AGENTS.md, settings.json, config.json, agents and skills before copying, and merge settings.json/config.json instead of overwriting them.
-4. Copy only the folders listed in the README for the chosen tool(s). Do not touch credentials, .mcp.json, hooks, or any security or trust setting.
+4. Copy only what the Layout table says for the chosen tool(s): for Claude Code, claude/* and skills/ into ~/.claude/; for Devin, devin/AGENTS.md and devin/config.json plus the agents of the chosen preset (devin/presets/<preset>/agents/*) into the Devin config folder (~/.config/devin/, on Windows %APPDATA%\devin\), and skills/ into ~/.agents/. Do not touch credentials, .mcp.json, hooks, or any security or trust setting.
 5. Verify: for Devin run `devin doctor`, `devin rules list` and `devin skills list`; for Claude Code check that ~/.claude has the agents and skills.
-6. Report what you copied, where the backups are, and anything you could not verify.
+6. Report what you copied, where the backups are, and anything you could not verify. For Claude Code, remind me to run `/advisor opus` once.
 ```
 
 The agent needs no downloads beyond the `git clone`: the repo is plain text. Every model it sets is only a default; you can ask the agent (or edit the `model:` lines yourself) to use others.
-
-## Apply to Claude Code
-
-macOS / Linux / WSL / Git Bash:
-
-```bash
-mkdir -p ~/.claude && cp -r claude/. ~/.claude/ && cp -r skills ~/.claude/
-```
-
-Windows PowerShell:
-
-```powershell
-New-Item -ItemType Directory -Force "$HOME\.claude" | Out-Null
-Copy-Item claude\* "$HOME\.claude\" -Recurse -Force
-Copy-Item skills "$HOME\.claude\" -Recurse -Force
-```
-
-Already have a `settings.json`? Merge instead of overwriting (it also holds hooks and status line). Then start Claude Code and run `/advisor opus` once.
-
-## Apply to Devin (CLI / Devin Local)
-
-Pick **one** model preset (see "Model presets" below): `devin`, `anthropic` or `free`.
-
-macOS / Linux / WSL:
-
-```bash
-PRESET=devin   # or: anthropic | free
-mkdir -p ~/.config/devin/agents ~/.agents
-cp devin/AGENTS.md devin/config.json ~/.config/devin/
-cp -r devin/presets/$PRESET/agents/. ~/.config/devin/agents/
-cp -r skills ~/.agents/
-```
-
-Windows PowerShell:
-
-```powershell
-$preset = 'devin'   # or: anthropic | free
-New-Item -ItemType Directory -Force "$env:APPDATA\devin\agents", "$HOME\.agents" | Out-Null
-Copy-Item devin\AGENTS.md, devin\config.json "$env:APPDATA\devin\" -Force
-Copy-Item "devin\presets\$preset\agents\*" "$env:APPDATA\devin\agents\" -Force
-Copy-Item skills "$HOME\.agents\" -Recurse -Force
-```
-
-Already have a `config.json`? Merge the keys instead of overwriting. Changing preset later is the same copy with another name; the files in `agents/` are overwritten.
 
 ## Model presets (Devin)
 
@@ -91,7 +47,7 @@ Rules and agents talk about three **tiers**; the preset decides which model each
 - **anthropic**: Claude models through Devin (`opus` and `sonnet` are aliases; Haiku has none, so its model id is used). Needs a plan that allows them.
 - **free**: everything on `swe-2-flash-medium`, the only family a Devin Free account can run.
 
-Nothing detects your plan: the installed files are static, so pick the preset that matches your account. A subagent whose model your plan does not allow fails with an error (it does not fall back).
+Nothing detects your plan: the copied files are static, so pick the preset that matches your account. A subagent whose model your plan does not allow fails with an error (it does not fall back).
 
 **These are only defaults.** The model of each subagent is the `model:` line in its file under `agents/` (`%APPDATA%\devin\agents\` on Windows). Edit it to any model or alias that `devin models` lists for your account. The main model is `agent.model` in `config.json` (commented out by default). The same applies to Claude Code: the `model:` line of `~/.claude/agents/*.md` and `model` in `settings.json`.
 
