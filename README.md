@@ -70,6 +70,8 @@ Checked on Windows with Devin CLI 3000.17 (bundled with Devin Desktop; it is not
 - With `read_config_from.claude = false`, Devin stops reading `~/.claude/CLAUDE.md` and `~/.claude/skills` (observed). With it on (default), it reads both, so installing the skills in `~/.claude/skills` alone would already serve Devin.
 - Claude Code: repo agents, `CLAUDE.md` and `settings.json` are identical to the live config; all `SKILL.md` and agent frontmatter parse.
 
+Seen on a Devin Free account: `sonnet` is rejected as the main model ("not allowed by your organization's policies"), so `devin/config.json` leaves `agent.model` unset. Subagent `model:` values (opus, sonnet) may be rejected the same way on Free; paid plans should accept them.
+
 Not verified (needs `devin auth login`, which this repo cannot do for you):
 - Runtime behaviour of Devin subagents (tool names `read/grep/glob/edit/exec`). Models were checked with `devin models`: `opus` and `sonnet` are aliases, Haiku has no alias, so the small-task agent uses the model UID `claude-haiku-5-5-low`.
 - Whether Devin ignores unknown `SKILL.md` keys at run time (they load without errors).
