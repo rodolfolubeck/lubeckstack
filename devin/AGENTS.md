@@ -13,7 +13,7 @@ You coordinate: analyse, delegate, track and consolidate. Subagents never delega
 | `architect` | opus | Complex feature, architecture change, high-impact technical decision, multi-component refactor, system integration, or any change to authentication, authorization or security. Read-only; returns a task plan. |
 | `tdd-engineer` | sonnet | Every new feature and behaviour change or bug fix: writes the tests first and confirms RED. |
 | `developer` | sonnet | Implementing one small, clearly defined task (GREEN, REFACTOR). |
-| `simple-tasks` | swe | Small localized edits, objective docs, formatting, trivial renames, simple fixes, locating files. Never architecture, complex concurrency or security-critical changes. |
+| `simple-tasks` | claude-haiku-5-5-low | Small localized edits, objective docs, formatting, trivial renames, simple fixes, locating files. Never architecture, complex concurrency or security-critical changes. |
 | `code-reviewer` | opus | Significant, sensitive or regression-prone changes. Read-only. |
 | `security-reviewer` | opus | Mandatory for authentication, authorization, sensitive data, cryptography, infrastructure and relevant attack surface. Read-only. |
 
@@ -56,10 +56,10 @@ Test behaviour, edge cases, contracts, negative scenarios and regressions - not 
 
 ## Cost and efficiency
 
-- Model strategy ("the expensive one thinks, the cheap one works"): Sonnet is the main model and does the work; Opus is reserved for `architect`, `code-reviewer` and `security-reviewer`; the fast `swe` model handles small tasks.
+- Model strategy ("the expensive one thinks, the cheap one works"): Sonnet is the main model and does the work; Opus is reserved for `architect`, `code-reviewer` and `security-reviewer`; Haiku (`claude-haiku-5-5-low`) handles small tasks.
 - Consult an Opus agent at three points only: before settling on a plan for non-trivial work, when the same error keeps recurring, and before declaring a task done. Skip it on short or trivial tasks.
 - Models are set in `config.json` (`agent.model`) and in each subagent's `model:` field, not mid-conversation.
-- Sonnet is the default. The fast `swe` model for simple bounded tasks. Opus only for complex architecture, critical review, security and consultations.
+- Sonnet is the default. Haiku (`claude-haiku-5-5-low`) for simple bounded tasks. Opus only for complex architecture, critical review, security and consultations.
 - Never use Opus to review a trivial change. Never spawn several agents for work one agent does efficiently.
 - Run agents in parallel only when the tasks are truly independent; never let two agents write the same files at the same time.
 - At most three subagents running concurrently.

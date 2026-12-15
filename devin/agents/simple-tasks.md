@@ -1,7 +1,7 @@
 ---
 name: simple-tasks
 description: Fast, low-cost agent for simple, bounded work with clear requirements - small localized edits, objective documentation, formatting, trivial renames, simple fixes, and initial investigation such as locating the files or symbols relevant to a task. Do NOT use for architecture decisions, complex concurrency problems, or security-critical changes.
-model: swe
+model: claude-haiku-5-5-low
 allowed-tools:
   - read
   - grep

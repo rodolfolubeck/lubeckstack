@@ -53,9 +53,9 @@ Already have a `config.json`? Merge the keys instead of overwriting.
 |---|---|---|
 | Global rules | `~/.claude/CLAUDE.md` | `~/.config/devin/AGENTS.md` (also reads `~/.claude/CLAUDE.md`) |
 | Skills | `~/.claude/skills/` | `~/.agents/skills/` or `~/.config/devin/skills/` |
-| Subagents | `~/.claude/agents/*.md` (`tools: Read, Bash...`, `model: haiku`) | `~/.config/devin/agents/*.md` (`allowed-tools: read, exec...`, `model: swe`) |
+| Subagents | `~/.claude/agents/*.md` (`tools: Read, Bash...`, `model: haiku`) | `~/.config/devin/agents/*.md` (`allowed-tools: read, exec...`, `model: claude-haiku-5-5-low`) |
 | Settings | `~/.claude/settings.json` | `~/.config/devin/config.json` |
-| Model strategy | Sonnet main, Opus via `/advisor opus`, Haiku subagents | Sonnet main, Opus subagents for review/design, `swe` for small tasks |
+| Model strategy | Sonnet main, Opus via `/advisor opus`, Haiku subagents | Sonnet main, Opus subagents for review/design, Haiku for small tasks |
 
 `devin/config.json` turns off Devin's import of Claude files (`read_config_from.claude = false`) so `AGENTS.md` and `CLAUDE.md` are not both loaded. If you want Devin to also read a repo's `.claude/` folder, remove that key.
 
@@ -71,9 +71,8 @@ Checked on Windows with Devin CLI 3000.17 (bundled with Devin Desktop; it is not
 - Claude Code: repo agents, `CLAUDE.md` and `settings.json` are identical to the live config; all `SKILL.md` and agent frontmatter parse.
 
 Not verified (needs `devin auth login`, which this repo cannot do for you):
-- Runtime behaviour of Devin subagents: `swe` alias, tool names `read/grep/glob/edit/exec`, and whether a model is allowed by your plan (`devin models`).
+- Runtime behaviour of Devin subagents (tool names `read/grep/glob/edit/exec`). Models were checked with `devin models`: `opus` and `sonnet` are aliases, Haiku has no alias, so the small-task agent uses the model UID `claude-haiku-5-5-low`.
 - Whether Devin ignores unknown `SKILL.md` keys at run time (they load without errors).
-- Haiku is not a documented Devin alias, so small tasks use `swe` there.
 
 ## Contents notes
 
