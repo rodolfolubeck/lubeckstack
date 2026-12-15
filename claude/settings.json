@@ -1,0 +1,26 @@
+{
+  "env": {
+    "CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS": "3",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "haiku"
+  },
+  "permissions": {
+    "defaultMode": "auto"
+  },
+  "model": "sonnet",
+  "effortLevel": "medium",
+  "enableWorkflows": true,
+  "autoUpdatesChannel": "latest",
+  "theme": "auto",
+  "enabledPlugins": {
+    "floorplan@floorplan": true,
+    "mattpocock-skills@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {
+    "floorplan": {
+      "source": {
+        "source": "github",
+        "repo": "haydenschmitty/floorplan"
+      }
+    }
+  }
+}

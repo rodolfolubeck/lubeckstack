@@ -1,0 +1,7 @@
+# never commit credentials or machine state
+.credentials.json
+.claude.json
+.mcp.json
+*.bak
+.env
+*.log
