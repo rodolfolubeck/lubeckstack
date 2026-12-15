@@ -33,6 +33,31 @@ Apply the lubeckstack setup from https://github.com/rodolfolubeck/lubeckstack to
 
 The agent needs no downloads beyond the `git clone`: the repo is plain text. Every model it sets is only a default; you can ask the agent (or edit the `model:` lines yourself) to use others.
 
+## Getting started
+
+Once applied, nothing else needs to be run. The files are read when a session starts.
+
+1. **Start a new session.** Close any open Claude Code or Devin session and open a fresh one in your project folder. Sessions that were already open keep the old configuration. In Claude Code, run `/advisor opus` once (Claude Code only).
+2. **Check it loaded.** Claude Code: `/agents` lists the 7 subagents and `/skills` the 28 skills. Devin: `devin doctor`, `devin rules list` and `devin skills list`.
+3. **Just describe the work.** The rules in `CLAUDE.md` / `AGENTS.md` are always active: the agent follows the loop ANALYZE, PLAN, DECOMPOSE, TEST, IMPLEMENT, VALIDATE, REVIEW, DELIVER, applies TDD to behaviour changes, and delegates to the subagents by task size. For example: `Add rate limiting to the login endpoint`. It will plan, write the tests first, implement, and run the reviewers in proportion to the risk.
+4. **Call a skill by name when you want one.** Skills are also picked automatically when your request matches their description, but that is the model's choice, so name the skill when it matters. In Claude Code type `/` and the skill name; in Devin ask for it by name (for example `use the grilling skill`).
+
+| You want to | Ask for |
+|---|---|
+| Stress-test a plan before building | `grilling` (or `grill-me`) |
+| Turn an idea into a spec, then tickets | `to-spec`, then `to-tickets` |
+| Build or fix test-first | `tdd` |
+| Chase a hard bug or a slowdown | `diagnosing-bugs` |
+| Review a branch or PR | `code-review` |
+| Write the PR description | `pr` |
+| Strip noisy comments from code | `no-comments` (or the `comment-sicko` agent) |
+| Summarise the conversation so another agent can continue | `handoff` |
+| Learn the project's vocabulary and decisions | `domain-modeling` |
+
+The other skills (`wayfinder`, `triage`, `implement`, `teach`, `retro` and more) are in `skills/`; each `SKILL.md` starts with when to use it.
+
+To force a specific subagent, name it: `use the architect to plan this`. Which model each one runs on is in [Model presets](#model-presets-devin) and can be changed.
+
 ## Model presets (Devin)
 
 Rules and agents talk about three **tiers**; the preset decides which model each tier means.
