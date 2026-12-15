@@ -2,6 +2,8 @@
 
 Portable AI-engineering setup for **Claude Code** and **Devin**. Self-contained: plain text only (Markdown, JSON, YAML). No installer, no binaries, no downloads, no plugin marketplace, no dependencies. Copy the folders and you are done, even on a locked-down machine.
 
+How it works: see [docs/WORKFLOW.md](docs/WORKFLOW.md) (workflow loop, agent roles and model tiers, with diagrams).
+
 ## Layout
 
 | Folder | Goes to | Contents |
@@ -10,6 +12,22 @@ Portable AI-engineering setup for **Claude Code** and **Devin**. Self-contained:
 | `claude/` | `~/.claude/` | `CLAUDE.md`, `agents/` (7 subagents), `settings.json`. |
 | `devin/` | `~/.config/devin/` (Windows: `%APPDATA%\devin\`) | `AGENTS.md`, `config.json`, and `presets/` with the same 7 subagents in Devin format, once per model preset (`devin`, `anthropic`, `free`). You install **one** preset. |
 | `third-party/` | not installed | Licenses and notices for vendored skills (MIT). |
+
+## Ask an agent to install it
+
+Open Claude Code, Devin or any coding agent on the target machine and paste:
+
+```text
+Install the lubeckstack setup from https://github.com/rodolfolubeck/lubeckstack on this machine.
+1. Clone it into a temporary folder and read its README.md first.
+2. Ask me which tool(s) to set up (Claude Code, Devin, or both) and, for Devin, which model preset (devin, anthropic or free). Use `devin models` to see what my plan allows.
+3. Back up any existing CLAUDE.md, AGENTS.md, settings.json, config.json, agents and skills before copying, and merge settings.json/config.json instead of overwriting them.
+4. Copy only the folders listed in the README for the chosen tool(s). Do not touch credentials, .mcp.json, hooks, or any security or trust setting.
+5. Verify: for Devin run `devin doctor`, `devin rules list` and `devin skills list`; for Claude Code check that ~/.claude has the agents and skills.
+6. Report what you copied, where the backups are, and anything you could not verify.
+```
+
+The agent needs no downloads beyond the `git clone`: the repo is plain text. Every model it installs is only a default; you can ask the agent (or edit the `model:` lines yourself) to use others.
 
 ## Install: Claude Code
 
@@ -103,6 +121,15 @@ Seen working: a subagent run on `swe-2-flash-medium` using the tool name `read`.
 Not verified:
 - The `devin` and `anthropic` presets in execution (they need a paid or corporate plan), and the tool names `grep`, `glob`, `edit`, `exec`.
 - Whether Devin ignores unknown `SKILL.md` keys at run time (they load without errors).
+
+## Credits
+
+Most of the skills are other people's work, vendored unmodified under their MIT licenses (see `third-party/`):
+
+- **[mattpocock/skills](https://github.com/mattpocock/skills)** by Matt Pocock: the 27 skills for TDD, code review, grilling, domain modelling, specs and tickets, handoff and more.
+- **[pstack](https://github.com/backnotprop/pstack)** (backnotprop/pstack, copyright Lauren Tan): the `no-comments` skill and the `comment-sicko` agent.
+
+The agents, rules and presets in this repo are my own.
 
 ## Contents notes
 
