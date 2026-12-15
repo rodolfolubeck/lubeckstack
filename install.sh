@@ -16,6 +16,17 @@ for f in "$src"/agents/*.md; do
   cp "$f" "$target/agents/"
 done
 
+for d in "$src"/skills/*/; do
+  [ -d "$d" ] || continue
+  name="$(basename "$d")"
+  mkdir -p "$target/skills"
+  if [ -d "$target/skills/$name" ]; then
+    mkdir -p "$target/backups/skills-$stamp"
+    mv "$target/skills/$name" "$target/backups/skills-$stamp/$name"
+  fi
+  cp -r "$d" "$target/skills/$name"
+done
+
 # settings.json: merge managed keys over the existing file, keep machine-specific ones (hooks, statusLine, ...)
 py="$(command -v python3 || command -v python || true)"
 [ -n "$py" ] || { echo "python3 is required to merge settings.json" >&2; exit 1; }

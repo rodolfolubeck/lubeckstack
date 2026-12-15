@@ -7,8 +7,11 @@ My portable Claude Code setup for AI engineering: the same behaviour on any mach
 | File | Purpose |
 |---|---|
 | `claude/CLAUDE.md` | Global working agreement: coordinator role, ANALYZE→DELIVER workflow, mandatory TDD, review/security gates, cost rules. |
-| `claude/agents/*.md` | Six specialised subagents: `architect` (opus), `tdd-engineer`, `developer` (sonnet), `simple-tasks` (haiku), `code-reviewer`, `security-reviewer` (opus). |
+| `claude/agents/*.md` | Seven specialised subagents (the six below plus `comment-sicko`): `architect` (opus), `tdd-engineer`, `developer` (sonnet), `simple-tasks` (haiku), `code-reviewer`, `security-reviewer` (opus), and pstack's `comment-sicko`. |
+| `claude/skills/no-comments` + `claude/agents/comment-sicko.md` | [pstack](https://github.com/backnotprop/pstack) `/no-comments`: spawns a reviewer that strips low-value comments from your diff (MIT, see `third-party/`). |
 | `claude/settings.json` | Portable settings: Sonnet as main model, Haiku as default subagent model, auto permission mode, plugins. |
+
+The [mattpocock skills](https://github.com/mattpocock/skills) are enabled through `enabledPlugins` (`mattpocock-skills@claude-plugins-official`) in `settings.json`, so Claude Code installs them itself on first start.
 
 Model strategy ("the expensive one thinks, the cheap one works"): Sonnet works, Opus advises at three points (before settling a plan, on recurring errors, before declaring done), Haiku handles small tasks.
 

@@ -16,6 +16,17 @@ foreach ($f in Get-ChildItem (Join-Path $src 'agents') -Filter *.md) {
   Copy-Item $f.FullName (Join-Path $Target "agents\$($f.Name)") -Force
 }
 
+foreach ($d in Get-ChildItem (Join-Path $src 'skills') -Directory -ErrorAction SilentlyContinue) {
+  $to = Join-Path $Target "skills\$($d.Name)"
+  if (Test-Path $to) {
+    $bk = Join-Path $Target "backups\skills-$stamp"
+    New-Item -ItemType Directory -Force -Path $bk | Out-Null
+    Move-Item $to (Join-Path $bk $d.Name)
+  }
+  New-Item -ItemType Directory -Force -Path (Join-Path $Target 'skills') | Out-Null
+  Copy-Item $d.FullName $to -Recurse -Force
+}
+
 # settings.json: merge managed keys over the existing file, keep machine-specific ones (hooks, statusLine, ...)
 $dst = Join-Path $Target 'settings.json'
 $managed = Get-Content (Join-Path $src 'settings.json') -Raw | ConvertFrom-Json
