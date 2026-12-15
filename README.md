@@ -13,12 +13,16 @@ How it works: see [docs/WORKFLOW.md](docs/WORKFLOW.md) (workflow loop, agent rol
 | `devin/` | `~/.config/devin/` (Windows: `%APPDATA%\devin\`) | `AGENTS.md`, `config.json`, and `presets/` with the same 7 subagents in Devin format, once per model preset (`devin`, `anthropic`, `free`). You install **one** preset. |
 | `third-party/` | not installed | Licenses and notices for vendored skills (MIT). |
 
-## Ask an agent to install it
+## Prerequisites
 
-Open Claude Code, Devin or any coding agent on the target machine and paste:
+Claude Code and/or Devin CLI must already be installed and working on the machine (`claude` and `devin` available in a terminal); `git` is only needed to clone this repo. This repo configures them; it does not install them.
+
+## Ask an agent to apply it
+
+With Claude Code or Devin already installed, open it on the target machine and paste:
 
 ```text
-Install the lubeckstack setup from https://github.com/rodolfolubeck/lubeckstack on this machine.
+Apply the lubeckstack setup from https://github.com/rodolfolubeck/lubeckstack to this machine. Claude Code and/or Devin are already installed; do not install or update them.
 1. Clone it into a temporary folder and read its README.md first.
 2. Ask me which tool(s) to set up (Claude Code, Devin, or both) and, for Devin, which model preset (devin, anthropic or free). Use `devin models` to see what my plan allows.
 3. Back up any existing CLAUDE.md, AGENTS.md, settings.json, config.json, agents and skills before copying, and merge settings.json/config.json instead of overwriting them.
@@ -27,9 +31,9 @@ Install the lubeckstack setup from https://github.com/rodolfolubeck/lubeckstack 
 6. Report what you copied, where the backups are, and anything you could not verify.
 ```
 
-The agent needs no downloads beyond the `git clone`: the repo is plain text. Every model it installs is only a default; you can ask the agent (or edit the `model:` lines yourself) to use others.
+The agent needs no downloads beyond the `git clone`: the repo is plain text. Every model it sets is only a default; you can ask the agent (or edit the `model:` lines yourself) to use others.
 
-## Install: Claude Code
+## Apply to Claude Code
 
 macOS / Linux / WSL / Git Bash:
 
@@ -47,7 +51,7 @@ Copy-Item skills "$HOME\.claude\" -Recurse -Force
 
 Already have a `settings.json`? Merge instead of overwriting (it also holds hooks and status line). Then start Claude Code and run `/advisor opus` once.
 
-## Install: Devin (CLI / Devin Local)
+## Apply to Devin (CLI / Devin Local)
 
 Pick **one** model preset (see "Model presets" below): `devin`, `anthropic` or `free`.
 
@@ -109,7 +113,7 @@ The cloud agent runs in its own VM and does not read your home folder. Account-l
 
 ## Verified / not verified
 
-Checked on Windows with Devin CLI 3000.17 (bundled with Devin Desktop; it is not on PATH, run `...\Programs\Devin\resources\app\extensions\windsurf\devin\bin\devin.exe`) and Claude Code:
+Checked on Windows with Devin CLI 3000.17 and Claude Code:
 - `devin doctor` loads all 7 subagent profiles; `devin rules list` shows `devin/AGENTS.md`; `devin skills list` shows all 28 skills.
 - With `read_config_from.claude = false`, Devin stops reading `~/.claude/CLAUDE.md` and `~/.claude/skills` (observed). With it on (default), it reads both, so installing the skills in `~/.claude/skills` alone would already serve Devin.
 - Claude Code: repo agents, `CLAUDE.md` and `settings.json` are identical to the live config; all `SKILL.md` and agent frontmatter parse.

@@ -1,6 +1,6 @@
 # Workflow
 
-How the stack works once installed. The main agent only **coordinates**; specialised subagents do the work. The rules live in `claude/CLAUDE.md` (Claude Code) and `devin/AGENTS.md` (Devin). Both describe the same flow.
+How the stack works once applied. The main agent only **coordinates**; specialised subagents do the work. The rules live in `claude/CLAUDE.md` (Claude Code) and `devin/AGENTS.md` (Devin). Both describe the same flow.
 
 ## The loop
 
