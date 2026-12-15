@@ -111,21 +111,6 @@ Nothing detects your plan: the installed files are static, so pick the preset th
 
 The cloud agent runs in its own VM and does not read your home folder. Account-level pieces (Playbooks, Knowledge, Secrets, Blueprints) live in the web app, not in files. Skills, however, are discovered per repo: to give the cloud agent these skills, commit `skills/` into a repository as `.agents/skills/` (and `AGENTS.md` at its root, under 16 KiB). Devin's CLI does not read Knowledge, Playbooks or Secrets from your account.
 
-## Verified / not verified
-
-Checked on Windows with Devin CLI 3000.17 and Claude Code:
-- `devin doctor` loads all 7 subagent profiles; `devin rules list` shows `devin/AGENTS.md`; `devin skills list` shows all 28 skills.
-- With `read_config_from.claude = false`, Devin stops reading `~/.claude/CLAUDE.md` and `~/.claude/skills` (observed). With it on (default), it reads both, so installing the skills in `~/.claude/skills` alone would already serve Devin.
-- Claude Code: repo agents, `CLAUDE.md` and `settings.json` are identical to the live config; all `SKILL.md` and agent frontmatter parse.
-
-On a Devin **Free** account `swe-2-medium` and `swe-2-1-high` answer "Upgrade to Pro", and a subagent using them fails with "This model is no longer available for your account" (seen with `code-reviewer`); use the `free` preset there. `devin/config.json` leaves `agent.model` unset (the Free plan rejects `sonnet`).
-
-Seen working: a subagent run on `swe-2-flash-medium` using the tool name `read`. Models were checked with `devin models`: `opus` and `sonnet` are aliases, Haiku has no alias, so the `anthropic` preset uses the model UID `claude-haiku-5-5-low`.
-
-Not verified:
-- The `devin` and `anthropic` presets in execution (they need a paid or corporate plan), and the tool names `grep`, `glob`, `edit`, `exec`.
-- Whether Devin ignores unknown `SKILL.md` keys at run time (they load without errors).
-
 ## Credits
 
 Most of the skills are other people's work, vendored unmodified under their MIT licenses (see `third-party/`):
